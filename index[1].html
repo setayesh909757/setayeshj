@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7"><meta name="description" content="AURORA LIFE — مدیریت درس و زندگی">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>AURORA LIFE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#fbfaf7;--paper:#fff;--ink:#25231f;--muted:#817b70;--gold:#b58a43;--gold2:#e8d7b4;--line:#eee9df;--soft:#f5f1e8;--green:#4c8067;--red:#a75c53;--shadow:0 12px 35px #493b1a0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,system-ui,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1080px;margin:auto;padding:18px 16px 90px}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 4px 22px}.brand{font-weight:800;letter-spacing:2px;font-size:21px}.brand span{color:var(--gold)}.sub{font-size:11px;color:var(--muted);letter-spacing:1.5px}
+.hero{background:linear-gradient(125deg,#fff 15%,#f4eddf);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"✧";position:absolute;left:25px;top:10px;font-size:90px;color:#c5a66b22}.eyebrow{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:1.3px}.hero h1{font-size:26px;margin:9px 0 5px}.hero p{margin:0;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.stat,.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow)}.stat b{display:block;font-size:24px;color:var(--gold)}.stat small{color:var(--muted)}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 15px;scrollbar-width:none}nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;color:var(--muted);font-size:12px}nav button.active{background:#292720;color:#fff;border-color:#292720}
+h2{font-size:18px;margin:6px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.wide{grid-column:1/-1}
+.card h3{margin:0 0 12px;font-size:15px}.muted{color:var(--muted);font-size:12px}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none;margin:5px 0 9px}.field:focus{border-color:var(--gold)}textarea.field{min-height:90px;resize:vertical}
+.btn{border:0;border-radius:12px;padding:10px 15px;background:#292720;color:white;font-weight:600}.btn.gold{background:var(--gold);color:#fff}.btn.light{background:var(--soft);color:#71572c}.btn.danger{background:#f8eeec;color:var(--red)}.btn.small{padding:6px 10px;font-size:12px}
+.item{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item label{flex:1;font-size:13px}.item.done label{text-decoration:line-through;color:#999}.item input{accent-color:var(--gold);width:17px;height:17px}
+.progress{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.pill{font-size:11px;color:#80602d;background:#f5eedf;border-radius:99px;padding:4px 9px}.empty{color:var(--muted);font-size:12px;padding:10px 0}
+.hidden{display:none!important}.timer{font-size:45px;text-align:center;font-weight:700;color:var(--gold);padding:12px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;z-index:5}.bottom button{background:transparent;border:0;color:var(--muted);font-size:11px}.bottom button strong{display:block;font-size:18px;color:var(--gold)}
+footer{text-align:center;color:#aaa;font-size:10px;margin:28px 0}
+@media(max-width:650px){.shell{padding:12px 12px 95px}.hero{padding:20px}.hero h1{font-size:22px}.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px}.stat b{font-size:20px}.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div><div class="brand">AURORA <span>LIFE</span></div><div class="sub">YOUR PERSONAL SPACE</div></div><button class="btn light small" id="installBtn" hidden>نصب برنامه ⤓</button></header>
+<section class="hero"><div class="eyebrow">DREAM · PLAN · GROW</div><h1>فضای شخصی رشد تو ✦</h1><p id="todayText">هر روز، یک قدم به هدف‌هایت نزدیک‌تر شو.</p></section>
+<div class="stats">
+<div class="stat"><b id="taskStat">0/0</b><small>وظایف انجام‌شده</small></div>
+<div class="stat"><b id="studyStat">0</b><small>دقیقه تمرکز</small></div>
+<div class="stat"><b id="habitStat">0/0</b><small>عادت‌های امروز</small></div>
+</div>
+<nav id="nav">
+<button class="active" data-page="home">خانه</button><button data-page="study">درس‌ها</button><button data-page="calendar">تقویم</button><button data-page="exams">آزمون‌ها</button><button data-page="focus">تمرکز</button><button data-page="habits">عادت‌ها</button><button data-page="meals">تغذیه</button><button data-page="journal">خاطرات</button><button data-page="goals">اهداف</button><button data-page="media">فیلم و سریال</button><button data-page="stats">گزارش‌ها</button><button data-page="settings">تنظیمات</button>
+</nav>
+<main id="pages">
+<section data-view="home">
+<h2>نمای کلی امروز</h2><div class="grid">
+<div class="card"><h3>کارهای امروز</h3><div id="homeTasks"></div><button class="btn light small" data-go="study">مدیریت وظایف</button></div>
+<div class="card"><h3>هدف اصلی</h3><p id="homeGoal" class="muted">هدف خودت را در بخش اهداف بنویس.</p><button class="btn light small" data-go="goals">ویرایش هدف</button></div>
+<div class="card wide"><h3>پیشرفت امروز</h3><div class="progress"><i id="homeProgress" style="width:0%"></i></div><p class="muted" id="progressText">هنوز وظیفه‌ای ثبت نشده است.</p></div>
+<div class="card"><h3>رویدادهای نزدیک</h3><div id="homeEvents" class="muted"></div></div>
+<div class="card"><h3>یادآوری روزانه</h3><p class="muted">پیشرفت، نتیجه قدم‌های کوچک و پیوسته است.</p></div>
+</div></section>
+<section data-view="study" class="hidden"><h2>مدیریت درس‌ها</h2><div class="card"><h3>افزودن وظیفه</h3><input class="field" id="taskTitle" placeholder="مثلاً مطالعه گفتار دوم زیست"><select class="field" id="taskSubject"><option>زیست</option><option>شیمی</option><option>فیزیک</option><option>ریاضی</option><option>عمومی</option></select><button class="btn gold" id="addTask">افزودن وظیفه</button></div><div class="card" style="margin-top:12px"><h3>فهرست وظایف</h3><div id="taskList"></div></div></section>
+<section data-view="calendar" class="hidden"><h2>تقویم و برنامه‌ها</h2><div class="card"><h3>ثبت رویداد</h3><input class="field" type="date" id="eventDate"><input class="field" id="eventTitle" placeholder="امتحان، تکلیف یا قرار"><button class="btn gold" id="addEvent">ثبت رویداد</button></div><div class="card" style="margin-top:12px"><h3>رویدادهای ثبت‌شده</h3><div id="eventList"></div></div></section>
+<section data-view="exams" class="hidden"><h2>کارنامه آزمون‌ها</h2><div class="card"><h3>ثبت نتیجه</h3><input class="field" id="examName" placeholder="نام آزمون"><select class="field" id="examSubject"><option>زیست</option><option>شیمی</option><option>فیزیک</option><option>ریاضی</option></select><input class="field" id="examScore" type="number" min="0" max="100" placeholder="درصد (۰ تا ۱۰۰)"><button class="btn gold" id="addExam">ذخیره نتیجه</button></div><div class="card" style="margin-top:12px"><h3>نتایج</h3><div id="examList"></div></div></section>
+<section data-view="focus" class="hidden"><h2>اتاق تمرکز</h2><div class="card"><h3>جلسه پومودورو</h3><select class="field" id="focusLength"><option value="25">۲۵ دقیقه</option><option value="45">۴۵ دقیقه</option><option value="60">۶۰ دقیقه</option></select><div class="timer" id="timer">25:00</div><div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn gold" id="timerStart">شروع</button><button class="btn light" id="timerPause">توقف</button><button class="btn light" id="timerReset">بازنشانی</button></div><p class="muted" style="text-align:center">با پایان زمان، جلسه به‌صورت خودکار ثبت می‌شود.</p></div><div class="card" style="margin-top:12px"><h3>جلسات ثبت‌شده</h3><div id="sessionList"></div></div></section>
+<section data-view="habits" class="hidden"><h2>پیگیری عادت‌ها</h2><div class="card"><h3>عادت جدید</h3><input class="field" id="habitTitle" placeholder="مثلاً مرور روزانه"><button class="btn gold" id="addHabit">افزودن عادت</button></div><div class="card" style="margin-top:12px"><h3>چک‌لیست امروز</h3><div id="habitList"></div><button class="btn light small" id="resetHabits">بازنشانی وضعیت امروز</button></div></section>
+<section data-view="meals" class="hidden"><h2>دفتر تغذیه</h2><div class="card"><h3>ثبت وعده</h3><select class="field" id="mealType"><option>صبحانه</option><option>میان‌وعده</option><option>ناهار</option><option>عصرانه</option><option>شام</option></select><textarea class="field" id="mealText" placeholder="خوراکی‌های این وعده..."></textarea><button class="btn gold" id="addMeal">ثبت وعده</button></div><div class="card" style="margin-top:12px"><h3>وعده‌های ثبت‌شده</h3><div id="mealList"></div><p class="muted">این بخش برای ثبت وعده‌ها و تنوع غذایی است.</p></div></section>
+<section data-view="journal" class="hidden"><h2>دفتر خاطرات</h2><div class="card"><h3>ثبت نوشته جدید</h3><select class="field" id="mood"><option>عالی ✨</option><option>خوب 🌷</option><option>معمولی ☁️</option><option>پرمشغله 🌧️</option></select><textarea class="field" id="journalText" placeholder="امروز چه گذشت؟"></textarea><button class="btn gold" id="addJournal">ذخیره در دفتر</button></div><div class="card" style="margin-top:12px"><h3>نوشته‌های من</h3><div id="journalList"></div></div></section>
+<section data-view="goals" class="hidden"><h2>اهداف و آرزوها</h2><div class="card"><h3>هدف اصلی من</h3><input class="field" id="goalInput" placeholder="مثلاً قبولی در رشته دلخواه"><button class="btn gold" id="saveGoal">ذخیره هدف</button></div><div class="card" style="margin-top:12px"><h3>قدم‌های کوچک</h3><input class="field" id="goalStep" placeholder="یک قدم برای رسیدن به هدف"><button class="btn gold" id="addStep">افزودن قدم</button><div id="goalSteps"></div></div></section>
+<section data-view="media" class="hidden"><h2>دفتر فیلم و سریال</h2><div class="card"><h3>افزودن به فهرست تماشا</h3><input class="field" id="mediaName" placeholder="نام فیلم یا سریال"><select class="field" id="mediaType"><option>فیلم</option><option>سریال</option><option>انیمیشن</option></select><button class="btn gold" id="addMedia">افزودن</button></div><div class="card" style="margin-top:12px"><h3>فهرست من</h3><div id="mediaList"></div></div></section>
+<section data-view="stats" class="hidden"><h2>گزارش عملکرد</h2><div class="grid"><div class="stat"><b id="statTasks">0</b><small>وظایف تکمیل‌شده</small></div><div class="stat"><b id="statMinutes">0</b><small>دقیقه تمرکز</small></div><div class="stat"><b id="statExams">0</b><small>آزمون ثبت‌شده</small></div></div><div class="card"><h3>درصد آزمون‌ها</h3><div id="scoreBars"></div></div><div class="card" style="margin-top:12px"><button class="btn light" id="exportData">خروجی پشتیبان JSON</button> <label class="btn light" for="importFile">بازیابی پشتیبان</label><input id="importFile" type="file" accept="application/json" hidden></div></section>
+<section data-view="settings" class="hidden"><h2>تنظیمات و اطلاعات</h2><div class="card"><h3>ذخیره‌سازی</h3><p class="muted">اطلاعات روی همین دستگاه و در مرورگر ذخیره می‌شود. برای انتقال گوشی یا مرورگر، از پشتیبان JSON استفاده کن.</p><button class="btn light" id="exportData2">دانلود نسخه پشتیبان</button><button class="btn danger" id="clearData" style="margin-right:8px">پاک‌کردن همه اطلاعات</button></div><div class="card" style="margin-top:12px"><h3>نصب روی گوشی</h3><p class="muted">در مرورگر Chrome، منوی سه‌نقطه را باز کن و «Install app» یا «Add to Home screen» را بزن.</p></div></section>
+</main><footer>AURORA LIFE · WHITE & GOLD EDITION</footer>
+</div>
+<div class="bottom"><button data-go="home"><strong>⌂</strong>خانه</button><button data-go="study"><strong>▤</strong>درس</button><button data-go="focus"><strong>◷</strong>تمرکز</button><button data-go="goals"><strong>✧</strong>اهداف</button><button data-go="stats"><strong>▥</strong>آمار</button></div>
+<script src="app.js"></script>
+</body></html>
